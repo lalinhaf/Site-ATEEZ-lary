@@ -1,0 +1,454 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>Site do Grupo ATEEZ</title>
+  <style>
+    @import url('https://fonts.googleapis.com/css2?family=Poppins:wght@300;500;700&display=swap');
+
+    body {
+      font-family: 'Poppins', sans-serif;
+      margin: 0;
+      background-color: #6e0808;
+      color: #ccd8e4;
+      position: relative;
+      overflow-x: hidden;
+    }
+
+    /* Estrelas laterais */
+    .estrela {
+      position: fixed;
+      width: 8px;
+      height: 8px;
+      background: #f5f5f5;
+      border-radius: 50%;
+      box-shadow: 0 0 6px #e0d8d8;
+      animation: brilho 2s infinite alternate;
+      z-index: 0;
+    }
+    @keyframes brilho {
+      from { opacity: 0.3; transform: scale(0.8); }
+      to { opacity: 1; transform: scale(1.2); }
+    }
+    .estrela.esq { left: 10px; }
+    .estrela.dir { right: 10px; }
+    .estrela1 { top: 10%; }
+    .estrela2 { top: 30%; }
+    .estrela3 { top: 50%; }
+    .estrela4 { top: 70%; }
+    .estrela5 { top: 90%; }
+
+    header {
+      text-align: center;
+      padding: 20px 0 0;
+      position: relative;
+      z-index: 1;
+    }
+    header h1 {
+      color: #dbcaca;
+      font-size: 3em;
+      text-shadow: 0 0 6px rgba(255, 255, 255, 0.4);
+      margin-bottom: 15px;
+    }
+    header img {
+      width: 100%;
+      height: auto;
+      display: block;
+      border-bottom: 1px solid rgba(218, 42, 42, 0.2);
+    }
+
+    section {
+      padding: 40px 20px;
+      text-align: center;
+      border-bottom: 1px solid rgba(255, 77, 77, 0.1);
+      position: relative;
+      z-index: 1;
+    }
+    h2 {
+      font-weight: 700;
+      margin-bottom: 20px;
+    }
+
+    .integrantes {
+      display: flex;
+      flex-direction: column;
+      gap: 60px;
+    }
+    .integrante {
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      gap: 40px;
+      padding: 15px 0;
+      filter: blur(2px);
+      transition: filter 0.4s ease, transform 0.3s ease-in-out;
+      position: relative;
+    }
+    .integrante:hover {
+      filter: blur(0);
+      transform: scale(1.05); /* Aumenta o bloco inteiro */
+    }
+    .integrante:nth-child(even) {
+      flex-direction: row-reverse;
+    }
+
+    .foto-container {
+      width: 350px;
+      height: 500px;
+      border-radius: 10px;
+      overflow: hidden;
+      box-shadow: 0 4px 12px rgba(0,0,0,0.4);
+      position: relative;
+      transition: transform 0.3s ease;
+    }
+    .integrante:hover .foto-container {
+      transform: scale(1.1); /* Aumenta a imagem */
+    }
+    .foto-container img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      display: block;
+    }
+
+    /* Nome dentro da foto */
+    .nome-integrante {
+      position: absolute;
+      top: 10px;
+      left: 50%;
+      transform: translateX(-50%);
+      font-size: 1.3em;
+      font-weight: 600;
+      color: #ffffff;
+      background: rgba(0,0,0,0.4);
+      padding: 5px 10px;
+      border-radius: 5px;
+      text-shadow: 0 0 5px rgba(0,0,0,0.6);
+    }
+
+    .info-texto {
+      max-width: 380px;
+      text-align: left;
+      font-size: 1.05em;
+      line-height: 1.6em;
+      opacity: 0.5;
+      transition: opacity 0.4s ease-in-out, transform 0.3s ease;
+    }
+    .integrante:hover .info-texto {
+      opacity: 1;
+      transform: scale(1.1); /* Aumenta o texto */
+    }
+
+    .albuns {
+      margin-top: 20px;
+    }
+    .albuns-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+      gap: 25px;
+      margin-top: 25px;
+    }
+    .album {
+      background: rgba(255,255,255,0.02);
+      border-radius: 8px;
+      padding: 10px;
+      transition: box-shadow 0.3s;
+      cursor: pointer;
+    }
+    .album:hover {
+      box-shadow: 0 4px 12px rgba(177, 29, 29, 0.2);
+    }
+    .album img {
+      width: 100%;
+      border-radius: 6px;
+      margin-bottom: 8px;
+    }
+
+    /* Modal */
+    .modal {
+      display: none;
+      position: fixed;
+      z-index: 9999;
+      top: 0; left: 0;
+      width: 100%; height: 100%;
+      background: rgba(51, 11, 11, 0.9);
+      backdrop-filter: blur(5px);
+      justify-content: center;
+      align-items: center;
+    }
+    .modal-conteudo {
+      background: #571111;
+      padding: 25px 30px;
+      border-radius: 12px;
+      max-width: 480px;
+      color: #dfd9d9;
+      box-shadow: 0 0 15px #d1d4d8;
+      position: relative;
+    }
+    .fechar {
+      position: absolute;
+      top: 10px; right: 15px;
+      font-size: 28px;
+      font-weight: bold;
+      cursor: pointer;
+      color: #c9cdd1;
+    }
+    .fechar:hover {
+      color: #ffffff;
+    }
+
+    footer {
+      padding: 30px 20px;
+      text-align: center;
+    }
+    iframe {
+      width: 100%;
+      max-width: 560px;
+      height: 315px;
+      border: none;
+      border-radius: 8px;
+      box-shadow: 0 4px 12px rgba(0,0,0,0.4);
+    }
+  </style>
+</head>
+<body>
+  <!-- Estrelas Laterais -->
+  <div class="estrela esq estrela1"></div>
+  <div class="estrela esq estrela2"></div>
+  <div class="estrela esq estrela3"></div>
+  <div class="estrela esq estrela4"></div>
+  <div class="estrela esq estrela5"></div>
+  <div class="estrela dir estrela1"></div>
+  <div class="estrela dir estrela2"></div>
+  <div class="estrela dir estrela3"></div>
+  <div class="estrela dir estrela4"></div>
+  <div class="estrela dir estrela5"></div>
+
+  <header>
+    <h1>ATEEZ</h1>
+    <img src="IMG/ATEEZ.jpeg" alt="Foto do Grupo" />
+  </header>
+
+  <section>
+    <h2>Sobre o Grupo</h2>
+    <p>ATEEZ é um grupo de K-pop formado por oito integrantes e debutado em 2018 pela KQ Entertainment. Conhecido por coreografias intensas, vocais potentes e conceitos cheios de aventura, conquistou fãs no mundo todo, chamados ATINY. Além do sucesso na Coreia, o grupo se destacou internacionalmente com turnês e participações em programas, tornando-se um dos nomes mais influentes da nova geração do K-pop.</p>
+  </section>
+
+  <section class="integrantes">
+    <h2>Integrantes</h2>
+    <div class="integrante">
+      <div class="foto-container">
+        <span class="nome-integrante">JONGHO</span>
+        <img src="IMG/JONGHO.jpeg" alt="Integrante 1" />
+      </div>
+      <div class="info-texto">
+        <ul>
+      <li><strong>Nome completo:</strong> Choi Jongho (최종호)</li>
+      <li><strong>Nascimento:</strong> 12 de outubro de 2000, em Seul, Coreia do Sul</li>
+      <li><strong>Altura / Peso:</strong> 176 cm, ~67 kg</li>
+      <li><strong>Tipo sanguíneo:</strong> O |<strong>MBTI:</strong> ISFP</li>
+      <li><strong>Família:</strong> Tem um irmão mais novo</li>
+      <li><strong>Carreira:</strong> Vocalista principal e maknae do ATEEZ</li>
+      <li><strong>Curiosidades:</strong> Conhecido por sua força física, capaz de quebrar maçãs com as mãos; possui um alcance vocal impressionante e notas altas marcantes; fã de esportes e de cantar baladas.</li>
+      <li><strong>Fun fact:</strong> Apesar da imagem forte no palco, é conhecido por ser brincalhão e ter um lado carinhoso com os membros.</li>
+    </ul>
+  </div>
+</div>
+    </div>
+    <div class="integrante">
+      <div class="foto-container">
+        <span class="nome-integrante">HONGJOONG</span>
+        <img src="IMG/HONGJOONG.jpeg" alt="Integrante 2" />
+      </div>
+      <div class="info-texto">
+         <ul>
+      <li><strong>Nome completo:</strong> Kim Hongjoong (김홍중)</li>
+      <li><strong>Nascimento:</strong> 7 de novembro de 1998, em Anyang, Gyeonggi-do, Coreia do Sul</li>
+      <li><strong>Altura / Peso:</strong> 172 cm, ~61 kg</li>
+      <li><strong>Tipo sanguíneo:</strong> B |<strong>MBTI:</strong> INFP</li>
+      <li><strong>Família:</strong> Tem um irmão mais velho</li>
+      <li><strong>Carreira:</strong> Líder, rapper, compositor e produtor do ATEEZ</li>
+      <li><strong>Curiosidades:</strong> Produziu ou coescreveu a maioria das músicas do grupo; conhecido por seu estilo de moda único e por personalizar suas próprias roupas.</li>
+      <li><strong>Fun fact:</strong> Começou a treinar na KQ Entertainment após enviar um vídeo de rap inspirado no BTS; é visto como o “pai” do grupo por cuidar de todos os membros.</li>
+    </ul>
+  </div>
+</div>
+    </div>
+    <div class="integrante">
+      <div class="foto-container">
+        <span class="nome-integrante">MINGI</span>
+        <img src="IMG/MINGI.jpeg" alt="Integrante 3" />
+      </div>
+      <div class="info-texto">
+                 <ul>
+      <li><strong>Nome completo:</strong> Song Mingi (송민기)</li>
+      <li><strong>Nascimento:</strong> 9 de agosto de 1999, em Incheon, Coreia do Sul</li>
+      <li><strong>Altura / Peso:</strong> 184 cm, ~75 kg</li>
+      <li><strong>Tipo sanguíneo:</strong> B |<strong>MBTI:</strong> ENTP</li>
+      <li><strong>Família:</strong> Tem um irmão mais velho</li>
+      <li><strong>Carreira:</strong> Rapper principal e dançarino do ATEEZ.</li>
+      <li><strong>Curiosidades:</strong> Conhecido por sua voz grave e presença de palco marcante; fã de hip hop e dança desde pequeno; participou do reality MIXNINE antes do debut.</li>
+      <li><strong>Fun fact:</strong> Apesar da aparência imponente, é brincalhão e adora fazer piadas, sendo considerado uma das “energias” do grupo.</li>
+    </ul>
+  </div>
+</div>
+    </div>
+    <div class="integrante">
+      <div class="foto-container">
+        <span class="nome-integrante">SAN</span>
+        <img src="IMG/SAN.jpeg" alt="Integrante 4" />
+      </div>
+      <div class="info-texto">
+         <ul>
+      <li><strong>Nome completo:</strong>  Choi San (최산)</li>
+      <li><strong>Nascimento:</strong> 10 de julho de 1999, em Namhae, Gyeongsang do Sul, Coreia do Sul</li>
+      <li><strong>Altura / Peso:</strong> 177 cm, ~64 kg</li>
+      <li><strong>Tipo sanguíneo:</strong> B |<strong>MBTI:</strong> INFP</li>
+      <li><strong>Família:</strong> Tem uma irmã mais velha</li>
+      <li><strong>Carreira:</strong> Vocalista e dançarino do ATEEZ</li>
+      <li><strong>Curiosidades:</strong> Reconhecido por sua expressão intensa no palco e carisma único; é muito apegado aos fãs e aos membros; possui uma coleção de pelúcias, incluindo seu famoso boneco Shiber.</li>
+      <li><strong>Fun fact:</strong> É chamado de “coringa do grupo” por se destacar tanto em vocais quanto em performance e presença de palco.</li>
+    </ul>
+  </div>
+</div>
+    </div>
+    <div class="integrante">
+      <div class="foto-container">
+        <span class="nome-integrante">SEONGHWA</span>
+        <img src="IMG/SEONGHWA.jpeg" alt="Integrante 5" />
+      </div>
+      <div class="info-texto">
+        <ul>
+      <li><strong>Nome completo:</strong>  Park Seonghwa (박성화)</li>
+      <li><strong>Nascimento:</strong> 3 de abril de 1998, em Jinju, Gyeongsang do Sul, Coreia do Sul</li>
+      <li><strong>Altura / Peso:</strong> 178 cm, ~61 kg</li>
+      <li><strong>Tipo sanguíneo:</strong> O |<strong>MBTI:</strong> ISFJ</li>
+      <li><strong>Família:</strong> Tem um irmão mais novo</li>
+      <li><strong>Carreira:</strong> Vocalista e visual do ATEEZ</li>
+      <li><strong>Curiosidades:</strong>  Conhecido por sua aparência elegante e personalidade calma; é muito organizado e gosta de manter o dormitório limpo; já sonhou em ser policial quando criança.</li>
+      <li><strong>Fun fact:</strong> Apesar de sua imagem séria, é brincalhão e afetuoso com os membros, sendo chamado de “mãe” do grupo.</li>
+    </ul>
+  </div>
+</div>
+</div>
+    </div>
+    <div class="integrante">
+      <div class="foto-container">
+        <span class="nome-integrante">WOOYOUNG</span>
+        <img src="IMG/WOOYOUNG.jpeg" alt="Integrante 5" />
+      </div>
+      <div class="info-texto">
+        <ul>
+      <li><strong>Nome completo:</strong>  Jung Wooyoung (정우영)</li>
+      <li><strong>Nascimento:</strong> 26 de novembro de 1999, em Ilsan, Gyeonggi-do, Coreia do Sul</li>
+      <li><strong>Altura / Peso:</strong> 173 cm, ~63 kg</li>
+      <li><strong>Tipo sanguíneo:</strong> A |<strong>MBTI:</strong> ENFJ</li>
+      <li><strong>Família:</strong> Tem um irmão mais novo</li>
+      <li><strong>Carreira:</strong> Vocalista e dançarino principal do ATEEZ</li>
+      <li><strong>Curiosidades:</strong>  Ex-trainee da BigHit Entertainment; conhecido por seu carisma e humor; muito próximo de Yeosang, com quem treinou antes de entrar no ATEEZ.</li>
+      <li><strong>Fun fact:</strong> Gosta de provocar os membros, mas é extremamente leal e protetor com todos, especialmente com os fãs.</li>
+    </ul>
+  </div>
+</div>
+</div>
+    </div>
+    <div class="integrante">
+      <div class="foto-container">
+        <span class="nome-integrante">YEONSANG</span>
+        <img src="IMG/YEOSANG.jpeg" alt="Integrante 5" />
+      </div>
+      <div class="info-texto">
+        <ul>
+      <li><strong>Nome completo:</strong> Kang Yeosang (강여상)</li>
+      <li><strong>Nascimento:</strong> 15 de junho de 1999, em Pohang, Gyeongsang do Norte, Coreia do Sul</li>
+      <li><strong>Altura / Peso:</strong> 175 cm, ~64 kg</li>
+      <li><strong>Tipo sanguíneo:</strong> A |<strong>MBTI:</strong> ISFP</li>
+      <li><strong>Família:</strong> Filho único</li>
+      <li><strong>Carreira:</strong> Vocalista, dançarino e visual do ATEEZ</li>
+      <li><strong>Curiosidades:</strong> Ex-trainee da BigHit Entertainment; conhecido por sua beleza e aura tranquila; gosta de voar drones e praticar esportes radicais.</li>
+      <li><strong>Fun fact:</strong> Apesar de ser quieto fora dos palcos, mostra uma presença marcante e intensa durante as apresentações.</li>
+    </ul>
+  </div>
+</div>
+</div>
+    </div>
+    <div class="integrante">
+      <div class="foto-container">
+        <span class="nome-integrante">YUNHO</span>
+        <img src="IMG/YUNHO.jpeg" alt="Integrante 5" />
+      </div>
+      <div class="info-texto">
+        <ul>
+      <li><strong>Nome completo:</strong> Jeong Yunho (정윤호)</li>
+      <li><strong>Nascimento:</strong> 23 de março de 1999, em Gwangju, Coreia do Sul</li>
+      <li><strong>Altura / Peso:</strong> 184 cm, ~74 kg</li>
+      <li><strong>Tipo sanguíneo:</strong> A |<strong>MBTI:</strong> ENFJ</li>
+      <li><strong>Família:</strong> Tem um irmão mais novo</li>
+      <li><strong>Carreira:</strong> Vocalista e dançarino principal do ATEEZ</li>
+      <li><strong>Curiosidades:</strong> Conhecido por sua energia positiva e sorriso brilhante; fã de dança desde pequeno; gosta de videogames e é considerado um dos mais altos do grupo.</li>
+      <li><strong>Fun fact:</strong> Apelidado de “Happy Virus” por sempre animar os membros e a equipe com seu bom humor.</li>
+    </ul>
+  </div>
+</div>
+    </div>
+  </section>
+
+  <section class="albuns">
+    <h2>Álbuns</h2>
+    <p>O ATEEZ lançou vários álbuns desde seu debut em 2018, começando com a série Treasure, que traz músicas enérgicas sobre sonhos e crescimento. Depois, a série Fever explorou temas mais maduros, como emoções intensas e luta interna, mostrando a evolução musical do grupo. Cada álbum combina performances poderosas e histórias envolventes</p>
+    <div class="albuns-grid">
+      <div class="album" onclick="abrirModal('descricao1')">
+        <img src="IMG/ALUBM GOLDEN HOUR.jpeg" alt="Álbum 1" />
+      </div>
+      <div class="album" onclick="abrirModal('descricao2')">
+        <img src="IMG/ALBUM FEVER.jpeg" alt="Álbum 2" />
+      </div>
+      <div class="album" onclick="abrirModal('descricao3')">
+        <img src="IMG/ALBUM SPIN OFF.jpeg" alt="Álbum 3" />
+      </div>
+      <div class="album" onclick="abrirModal('descricao4')">
+        <img src="IMG/ALBUM THE WORLD.jpeg" alt="Álbum 4" />
+      </div>
+    </div>
+
+    <!-- Modal para mostrar a descrição -->
+    <div id="modalAlbuns" class="modal">
+      <div class="modal-conteudo">
+        <span class="fechar" onclick="fecharModal()">&times;</span>
+        <p id="modal-texto"></p>
+      </div>
+    </div>
+  </section>
+
+  <footer>
+    <h2>MV do Grupo</h2>
+  <iframe width="560" height="315" src="https://www.youtube-nocookie.com/embed/Z4n06VT4H9w?si=MHHxOlgIfnTGD2sk" title="YouTube video player" frameborder="0" allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share" referrerpolicy="strict-origin-when-cross-origin" allowfullscreen></iframe>
+  </footer>
+
+  <script>
+    const textosDescricao = {
+      descricao1: "Golden Hour (2023) é o segundo álbum completo do ATEEZ, lançado em junho de 2023. O álbum traz uma sonoridade mais madura e temas sobre crescimento e valorização do momento presente. Misturando pop, dance e eletrônica, tem músicas energéticas e baladas emocionantes. Golden Hour fortaleceu a presença global do grupo, conquistando fãs com sua mensagem e performances marcantes.",
+      descricao2: "A série Fever do ATEEZ, lançada entre 2020 e 2022, mostra uma fase mais madura do grupo, com músicas que falam sobre paixão, desejos e conflitos internos. Misturando pop, hip-hop e eletrônica, a série inclui hits como Inception e Turbulence. Essa fase consolidou o sucesso internacional do ATEEZ, destacando seu crescimento artístico e sonoro.",
+      descricao3: "Spin Off: From the Witness é um mini-álbum lançado pelo ATEEZ em agosto de 2023, com uma atmosfera mais sombria e temas de mistério e autoconhecimento. Mistura pop, rock e eletrônica, destacando a versatilidade do grupo em faixas como Halazia e G.O.A.T.. O álbum mostra a evolução artística e o conceito inovador do ATEEZ.",
+      descricao4: "The World EP.2: Outlaw é um mini-álbum lançado pelo ATEEZ em agosto de 2022, com um conceito de rebeldia e liberdade. Mistura hip-hop, rock e EDM, destacando faixas como Guerrilla. O álbum reforça a presença global do grupo e seu crescimento artístico."
+    };
+
+    function abrirModal(id) {
+      document.getElementById('modal-texto').innerText = textosDescricao[id];
+      document.getElementById('modalAlbuns').style.display = 'flex';
+    }
+
+    function fecharModal() {
+      document.getElementById('modalAlbuns').style.display = 'none';
+    }
+
+    window.onclick = function(event) {
+      let modal = document.getElementById('modalAlbuns');
+      if (event.target === modal) {
+        fecharModal();
+      }
+    };
+  </script>
+</body>
+</html>
